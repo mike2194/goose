@@ -152,6 +152,22 @@ jobs:
           ls -la out/
           find out/ -name "*.deb" -o -name "*.rpm" | head -10
 
+      #TODO: make this work, run makepkg
+      - name: Generate PKGBUILD
+        with: 
+        run: |
+          sha256sum $(find ui/desktop/out -name "Goose-*.rpm")
+          echo 'pkgname="codename-goose-desktop"' > ./PKGBUILD
+          echo 'pkgver="${{ inputs.version }}"' >> ./PKGBUILD
+          echo 'pkgrel="1"' >> ./PKGBUILD
+          echo 'pkgdesc="Short description of rpm package"' >> ./PKGBUILD
+          echo 'arch=("x86_64")' >> ./PKGBUILD
+          echo 'source=("https://github.com/block/goose/releases/download/v${pkgver}/Goose-${pkgver}-1.${arch}.rpm")' >> ./PKGBUILD
+          echo 'sha256sums=("%%SHA256SUM%%")' >> ./PKGBUILD
+          echo 'package() {' >> ./PKGBUILD
+          echo '  find $srcdir/ -mindepth 1 -maxdepth 1 -type d | xargs cp -r -t "$pkgdir"' >> ./PKGBUILD
+          echo '}' >> ./PKGBUILD
+
       - name: List generated files
         run: |
           echo "=== All files in out/ directory ==="

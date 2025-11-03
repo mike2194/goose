@@ -72,3 +72,10 @@ result
 
 # Goose self-test artifacts
 gooseselftest/
+
+
+# AUR makepkg
+pkg/
+src/
+*.rpm
+*.pkg.tar.zst
